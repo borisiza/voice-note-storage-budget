@@ -1,0 +1,16 @@
+#![targets("x86_64-linux")]
+
+#[total]
+pub fn pack(durations: &[u32], budget: u32) -> usize
+    ensures { result ≡ specs.packed budget durations.now }
+{
+    let mut left = budget;
+    let mut count = 0;
+    for &d in durations {
+        if d <= left {
+            left -= d;
+            count += 1;
+        }
+    }
+    count
+}
